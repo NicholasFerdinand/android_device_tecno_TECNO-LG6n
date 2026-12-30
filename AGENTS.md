@@ -486,3 +486,29 @@ Metode: review diff statis. Tidak ada build.
 - Catatan progres sempat terpisah antara branch default dan dev; digabung di dev. Mulai sekarang catat di dev.
 
 Langkah berikutnya: cocokkan SHA256 firmware touch dengan perangkat, lalu build pertama (tanpa flash).
+
+### 30 Desember 2026 - Simulasi pengujian statis branch dev
+
+Oleh: DeepSeek OpenCode
+
+Metode: simulasi tanpa build Android dan tanpa perangkat fisik. Pemeriksaan mencakup prebuilt kernel/dtb terhadap boot.img stok, header boot hasil simulasi dari BoardConfig, ukuran dan grup dynamic partition terhadap super_empty.img, recovery.fstab terhadap scatter, overlay recovery/root ke ramdisk, serta estimasi ukuran boot image memakai ramdisk TWRP lama sebagai proxy.
+
+Hasil: 79 PASS, 9 WARN, 0 FAIL.
+
+Lulus utama:
+
+- prebuilt/kernel dan prebuilt/dtb.img identik dengan stok; header hasil simulasi (kernel_addr, ramdisk_addr, tags_addr, dtb_addr, pagesize, header_version, board, cmdline) cocok dengan boot.img stok.
+- BOARD_SUPER_PARTITION_SIZE, grup main, BOARD_MAIN_SIZE, dan daftar partisi cocok dengan metadata super_empty.img.
+- seluruh 32 partisi by-name di recovery.fstab ditemukan di scatter dan semua entri slotselect memiliki pasangan _a/_b; tidak ada mount point ganda; /vendor_boot tersedia.
+- overlay recovery/root menghasilkan path ramdisk /vendor/firmware/novatek_ts_fw.bin, /vendor/firmware/novatek_ts_mp.bin, /system/etc/ueventd.rc, /vendor/etc/ueventd.rc, dan /init.recovery.mt6768.rc dengan konten sesuai; firmware_directories dan izin /dev/touch ada.
+- estimasi ukuran boot image 32.972.800 byte, masih di bawah BOARD_BOOTIMAGE_PARTITION_SIZE 33.554.432 byte dengan sisa 581.632 byte (ramdisk proxy dari TWRP lama).
+- PRODUCT_SHIPPING_API_LEVEL/VNDK 31, produk twrp_, fastbootd, dan TW_HAS_NO_RECOVERY_PARTITION terkonfigurasi.
+
+Peringatan:
+
+- Dekripsi FBE belum dikonfigurasi: TW_INCLUDE_CRYPTO dan flag enkripsi di recovery.fstab belum ada.
+- Entri /external_sd dan /usb_otg masih memakai path sysfs; perlu diuji di perangkat.
+- Binary mtk_plpath_utils belum ada di PRODUCT_PACKAGES; mtk-plpath-utils.rc dan snapuserd.rc belum di-import.
+- PRIVATE_BUILD_DESC masih 623954 dan proprietary-files.txt untuk extract-files.sh tidak ada.
+
+Batasan: hasil ini hanya simulasi statis/packaging, bukan bukti boot, touch, MTP, atau dekripsi berhasil di perangkat.
