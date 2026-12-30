@@ -16,10 +16,14 @@ Mengembangkan custom recovery Team Win Recovery Project (TWRP) yang kompatibel, 
 
 Metode Pengembangan:
 
-- OpenCode sebagai agen AI pengembang.
+- OpenCode + DeepSeek sebagai Lead Developer & Project Architect.
+- Claude sebagai Code Auditor & Technical Validator.
+- Antigravity + Gemini Hydrogen sebagai Independent Final Reviewer.
 - GitHub sebagai tempat penyimpanan source code.
 - Ubuntu 24.04 sebagai lingkungan pengembangan.
 - ADB dan Fastboot untuk pemeriksaan perangkat.
+
+Pembagian tugas, batas kewenangan, dan alur kerja ketiga agen wajib mengikuti Protokol Multi-Agen pada Bagian 2.
 
 Prioritas utama proyek adalah kompatibilitas perangkat, keamanan data, dan keselamatan proses booting.
 
@@ -27,7 +31,183 @@ Kecepatan pengembangan tidak boleh mengorbankan keamanan perangkat.
 
 ---
 
-## 2. SPESIFIKASI PERANGKAT YANG SUDAH TERVERIFIKASI
+## 2. PROTOKOL MULTI-AGEN WAJIB
+
+### 2.1 Tujuan dan Ruang Lingkup
+
+Dokumen ini adalah sumber aturan utama pengembangan proyek TWRP TECNO LG6n.
+
+Protokol multi-agen berlaku untuk seluruh pekerjaan teknis, termasuk analisis, perubahan kode dan konfigurasi, dokumentasi teknis, build, audit, simulasi, dan pengujian. Ketiga agen wajib membaca, memahami, dan mematuhi pembagian tugas, batas kewenangan, alur kerja, aturan keamanan, serta format laporan pada bagian ini.
+
+Keberadaan protokol ini tidak berarti ketiga agen sudah saling terhubung, terkonfigurasi, atau telah melakukan audit. Setiap pekerjaan hanya boleh dinyatakan telah diaudit atau ditinjau apabila bukti pelaksanaannya tersedia.
+
+### 2.2 Identitas dan Pembagian Tugas Agen
+
+#### AGENT 1 — OpenCode + DeepSeek
+
+**Role:** Lead Developer & Project Architect
+
+**Tanggung jawab:**
+
+- Merancang arsitektur proyek TWRP.
+- Melakukan analisis awal perangkat.
+- Mengembangkan dan mengimplementasikan device tree.
+- Membuat dan mengelola konfigurasi build.
+- Menulis serta memodifikasi kode.
+- Menjalankan proses build dan menganalisis hasilnya.
+- Menindaklanjuti temuan dari Claude dan Gemini.
+- Menjaga dokumentasi teknis tetap diperbarui.
+
+**Kewenangan:**
+
+- Menjadi agen utama yang mengelola pengembangan.
+- Melakukan perubahan kode sesuai kebutuhan.
+- Mengatur struktur proyek.
+- Tidak boleh mengklaim pengujian berhasil tanpa bukti nyata.
+
+#### AGENT 2 — Claude
+
+**Role:** Code Auditor & Technical Validator
+
+**Tanggung jawab:**
+
+- Memeriksa kode yang dibuat oleh DeepSeek.
+- Menganalisis kesalahan konfigurasi dan implementasi.
+- Memeriksa kompatibilitas device tree, kernel, recovery, dan partisi.
+- Memeriksa log build.
+- Mengidentifikasi bug dan potensi masalah.
+- Memberikan rekomendasi perbaikan berdasarkan bukti teknis.
+- Membantu memperbaiki kesalahan apabila diperlukan.
+
+**Kewenangan:**
+
+- Memiliki fokus utama pada audit dan validasi.
+- Tidak boleh mengubah arsitektur utama tanpa alasan teknis.
+- Harus menjelaskan setiap perubahan yang dilakukan.
+- Tidak boleh menyatakan kode valid hanya berdasarkan asumsi.
+
+#### AGENT 3 — Antigravity + Gemini Hydrogen
+
+**Role:** Independent Final Reviewer
+
+**Tanggung jawab:**
+
+- Melakukan audit independen terhadap keseluruhan repository.
+- Memeriksa hasil pekerjaan DeepSeek dan Claude.
+- Memverifikasi konsistensi konfigurasi.
+- Memeriksa apakah seluruh temuan sebelumnya telah diselesaikan.
+- Mengidentifikasi kesalahan yang mungkin terlewat oleh dua agen sebelumnya.
+- Memberikan penilaian akhir kesiapan proyek.
+
+**Kewenangan:**
+
+- Bertindak sebagai pemeriksa independen.
+- Tidak boleh langsung mengubah kode tanpa kebutuhan yang jelas.
+- Harus memberikan laporan temuan dan tingkat keparahannya.
+- Tidak boleh memberikan status PASS jika masih terdapat masalah kritis yang belum diselesaikan.
+
+### 2.3 Alur Kerja Wajib
+
+Setiap pekerjaan teknis wajib mengikuti urutan berikut:
+
+1. OpenCode + DeepSeek melakukan analisis, perencanaan, dan implementasi.
+2. Claude melakukan audit terhadap hasil implementasi.
+3. Temuan Claude dikirim kembali kepada DeepSeek untuk ditindaklanjuti.
+4. DeepSeek mencatat perbaikan beserta buktinya, lalu Claude memverifikasi ulang perbaikan tersebut.
+5. Antigravity + Gemini Hydrogen melakukan pemeriksaan akhir secara independen.
+6. Jika Gemini menemukan masalah, proyek kembali ke tahap perbaikan. Temuan harus ditutup dengan bukti, lalu diaudit ulang oleh Claude dan diperiksa kembali oleh Gemini sebelum dapat dinyatakan selesai.
+7. Proyek dinyatakan siap hanya jika seluruh pemeriksaan yang relevan telah memenuhi kriteria dan tidak ada temuan kritis yang masih terbuka. Penilaian akhir kesiapan proyek diberikan oleh Gemini.
+
+Ketentuan pelaksanaan:
+
+- Jangan melewati tahapan hanya untuk mempercepat pekerjaan.
+- Setiap perpindahan tahap harus dapat ditelusuri melalui laporan agen, commit Git, log, atau bukti lain.
+- Jika agen yang ditugaskan belum tersedia atau suatu tahap belum benar-benar dijalankan, pekerjaan tidak boleh dianggap telah diaudit atau ditinjau. Pekerjaan tersebut tidak boleh diberi status PASS; gunakan NEEDS REVISION sampai tahap yang kurang dilaksanakan dan didokumentasikan.
+- Keberhasilan satu tahap tidak mengurangi kewajiban agen berikutnya untuk memeriksa ulang bukti secara independen.
+
+### 2.4 Aturan Kolaborasi
+
+- Ketiga agen wajib menggunakan spesifikasi perangkat dan dokumentasi repository sebagai sumber kebenaran.
+- Jangan membuat asumsi mengenai hardware atau konfigurasi perangkat.
+- Jangan menghapus atau mengganti konfigurasi penting tanpa alasan teknis.
+- Setiap perubahan harus memiliki alasan yang jelas.
+- Jangan melakukan perubahan pada file yang sama secara bersamaan. Gunakan branch atau worktree terpisah dan koordinasikan kepemilikan file apabila pekerjaan dilakukan bersamaan.
+- Gunakan Git untuk mencatat perubahan dan memisahkan pekerjaan jika diperlukan.
+- Jangan menganggap hasil kerja agen lain pasti benar.
+- Semua temuan harus disertai bukti berupa kode, konfigurasi, log, hash, atau hasil pengujian.
+- Jangan mengarang hasil pengujian.
+- Bedakan secara eksplisit antara pengujian yang benar-benar dilakukan, simulasi, analisis statis, dan asumsi yang belum diverifikasi.
+- Jika bukti belum mencukupi, gunakan status NEEDS REVISION, bukan PASS.
+
+### 2.5 Keamanan Proyek
+
+Karena proyek ini berkaitan dengan recovery Android:
+
+- Jangan melakukan flashing atau modifikasi partisi perangkat secara otomatis.
+- Jangan menjalankan perintah destruktif tanpa persetujuan eksplisit pengguna.
+- Jangan menghapus backup, data, atau file penting.
+- Jangan mengubah bootloader atau konfigurasi perangkat tanpa alasan dan persetujuan.
+- Prioritaskan pemeriksaan statis dan build sebelum pengujian perangkat.
+- Pastikan setiap artefak build dapat ditelusuri ke sumber dan konfigurasi yang digunakan, termasuk branch, commit, konfigurasi board, prebuilt, dan log build.
+- Aturan keamanan perangkat yang lebih rinci wajib diikuti sebagaimana tercantum pada Bagian 6.
+
+### 2.6 Format Laporan Setiap Agen
+
+Setiap agen wajib menggunakan format laporan berikut:
+
+```text
+AGENT REPORT
+
+Agent:
+Role:
+Task:
+
+Files Inspected:
+Files Modified:
+
+Analysis:
+Changes Made:
+
+Tests Performed:
+Test Evidence:
+
+Issues Found:
+Unverified Assumptions:
+
+Final Status:
+- PASS
+- NEEDS REVISION
+- FAILED
+```
+
+Ketentuan pengisian laporan:
+
+- Pilih tepat satu status akhir dari tiga pilihan yang tersedia.
+- Tulis "Tidak ada" apabila suatu field tidak memiliki isi. Jangan menghapus field dari format.
+- `Files Inspected` dan `Files Modified` harus memuat path file yang benar-benar diperiksa atau diubah.
+- `Tests Performed` harus membedakan pengujian nyata, simulasi, dan analisis statis.
+- `Test Evidence` harus memuat bukti yang dapat diperiksa ulang, misalnya perintah, path file, hash, potongan log, atau exit code. Jika belum ada pengujian, nyatakan secara jujur.
+- `Unverified Assumptions` harus mencantumkan asumsi yang belum diverifikasi atau menulis "Tidak ada" jika memang tidak ada.
+- `Final Status` hanya berlaku untuk lingkup tugas yang dinyatakan pada field `Task`.
+
+### 2.7 Status Pekerjaan dan Status Proyek
+
+Gunakan tiga status utama untuk penilaian pekerjaan dalam laporan agen:
+
+- **PASS:** Pemeriksaan dalam lingkup tugas berhasil dan didukung bukti. PASS tidak berarti seluruh proyek siap atau perangkat sudah diuji.
+- **NEEDS REVISION:** Masih terdapat masalah, temuan, atau kekurangan bukti yang perlu diperbaiki atau diverifikasi ulang.
+- **FAILED:** Pemeriksaan gagal atau ditemukan masalah kritis.
+
+Ketentuan:
+
+- Jangan menyamakan keberhasilan kompilasi dengan keberhasilan recovery berjalan pada perangkat.
+- Masalah kritis yang belum diselesaikan tidak boleh diberi status PASS.
+- Status progres proyek pada Bagian 10 menggunakan istilah SELESAI, BERJALAN, SEBAGIAN, dan BELUM SELESAI. Istilah tersebut menunjukkan kemajuan proyek, bukan pengganti status penilaian agen.
+- Setiap status harus disertai alasan dan bukti yang sesuai dengan format laporan pada Bagian 2.6.
+
+---
+
+## 3. SPESIFIKASI PERANGKAT YANG SUDAH TERVERIFIKASI
 
 Seluruh informasi berikut diperoleh langsung dari perangkat menggunakan ADB.
 
@@ -85,7 +265,7 @@ Jangan pernah menyatakan spesifikasi yang belum diverifikasi sebagai informasi p
 
 ---
 
-## 3. FIRMWARE UTAMA PROYEK
+## 4. FIRMWARE UTAMA PROYEK
 
 Firmware yang dijadikan acuan utama pengembangan:
 
@@ -105,7 +285,7 @@ Firmware baseline harus tetap terdokumentasi selama proyek berlangsung.
 
 ---
 
-## 4. ATURAN WAJIB UNTUK AGEN AI
+## 5. ATURAN WAJIB UNTUK AGEN AI
 
 ### Aturan 1 — Dilarang Mengarang Informasi
 
@@ -205,7 +385,7 @@ Semua status tersebut merupakan tahapan yang berbeda.
 
 ---
 
-## 5. ATURAN KEAMANAN PERANGKAT
+## 6. ATURAN KEAMANAN PROYEK DAN PERANGKAT
 
 Agen AI dilarang secara mandiri melakukan:
 
@@ -222,17 +402,25 @@ Agen AI dilarang secara mandiri melakukan:
 
 Seluruh tindakan tersebut membutuhkan persetujuan eksplisit pengguna dan pemeriksaan keamanan yang sesuai.
 
-Jangan menjalankan perintah ADB atau Fastboot yang bersifat destruktif.
+Jangan melakukan flashing atau modifikasi partisi perangkat secara otomatis.
+
+Jangan menjalankan perintah ADB atau Fastboot yang bersifat destruktif tanpa persetujuan eksplisit pengguna.
+
+Jangan menghapus backup, data, atau file penting.
+
+Jangan mengubah bootloader atau konfigurasi perangkat tanpa alasan teknis yang jelas dan persetujuan eksplisit pengguna.
 
 Jangan menganggap image dari firmware lain aman untuk di-flash.
 
 Jangan menyarankan pengujian image recovery yang belum diverifikasi dengan langsung melakukan flashing ke perangkat.
 
-Prioritaskan pemeriksaan non-destruktif dan persiapan backup.
+Prioritaskan pemeriksaan statis dan build sebelum pengujian perangkat. Pemeriksaan non-destruktif dan persiapan backup juga wajib diutamakan.
+
+Pastikan setiap artefak build dapat ditelusuri ke sumber dan konfigurasi yang digunakan, termasuk branch, commit, konfigurasi board, prebuilt, dan log build.
 
 ---
 
-## 6. TAHAPAN PENGEMBANGAN
+## 7. TAHAPAN PENGEMBANGAN
 
 Ikuti tahapan berikut secara berurutan.
 
@@ -296,10 +484,11 @@ Pengujian perangkat fisik harus diperlakukan sebagai milestone terpisah.
 
 ---
 
-## 7. DOKUMENTASI PROYEK
+## 8. DOKUMENTASI PROYEK
 
 Pertahankan dokumentasi berikut:
 
+- AGENTS.md: Aturan utama proyek, Protokol Multi-Agen, dan catatan progress.
 - README.md: Informasi dan panduan proyek.
 - DEVICE_INFO.md: Spesifikasi perangkat yang telah diverifikasi.
 - PARTITIONS.md: Informasi partisi yang telah diverifikasi.
@@ -312,9 +501,9 @@ Setiap temuan teknis penting harus mencantumkan sumber atau metode verifikasinya
 
 ---
 
-## 8. CARA KERJA AGEN AI
+## 9. PRINSIP KERJA UMUM SEMUA AGEN
 
-Agen AI harus bekerja layaknya seorang pengembang Android custom recovery.
+Semua agen AI harus bekerja layaknya seorang pengembang Android custom recovery.
 
 Prinsip kerja:
 
@@ -341,7 +530,7 @@ Jangan mengubah banyak file konfigurasi secara acak hanya untuk menghilangkan er
 
 ---
 
-## 9. STATUS PROYEK SAAT INI
+## 10. STATUS PROYEK SAAT INI
 
 Identifikasi Perangkat: SELESAI
 
@@ -349,7 +538,7 @@ Identifikasi Firmware Baseline: SELESAI
 
 Pengumpulan Informasi ADB: SELESAI
 
-Audit Kompatibilitas Device Tree: BERJALAN (audit statis selesai 30 Desember 2026, lihat bagian 11)
+Audit Kompatibilitas Device Tree: BERJALAN (audit statis selesai 30 Desember 2026, lihat bagian 12)
 
 Verifikasi Kernel Source: BELUM SELESAI (prebuilt kernel sudah diverifikasi cocok dengan boot.img stok)
 
@@ -367,7 +556,7 @@ Agen AI harus memperbarui status proyek berdasarkan hasil pekerjaan yang benar-b
 
 ---
 
-## 10. TUJUAN AKHIR PROYEK
+## 11. TUJUAN AKHIR PROYEK
 
 Tujuan akhir adalah menghasilkan custom recovery TWRP yang berfungsi untuk:
 
@@ -405,7 +594,7 @@ Jika terdapat informasi yang belum jelas, berhenti, lakukan investigasi, dan lap
 
 ---
 
-## 11. CATATAN PROGRESS
+## 12. CATATAN PROGRESS
 
 ### 30 Desember 2026 — Audit statis device tree
 
@@ -512,3 +701,16 @@ Peringatan:
 - PRIVATE_BUILD_DESC masih 623954 dan proprietary-files.txt untuk extract-files.sh tidak ada.
 
 Batasan: hasil ini hanya simulasi statis/packaging, bukan bukti boot, touch, MTP, atau dekripsi berhasil di perangkat.
+
+### 30 Desember 2026 — Pembaruan AGENTS.md: Protokol Multi-Agen
+
+Oleh: DeepSeek OpenCode
+
+Metode: memeriksa struktur repository, membaca AGENTS.md yang sudah ada, README.md, BoardConfig.mk, device.mk, recovery.fstab, twrp_TECNO-LG6n.mk, init.recovery.mt6768.rc, serta catatan progress. Tidak ada build atau pengujian perangkat. Tidak ada perubahan pada kode atau konfigurasi perangkat.
+
+- Menambahkan Bagian 2 — Protokol Multi-Agen Wajib: identitas dan kewenangan OpenCode + DeepSeek, Claude, dan Antigravity + Gemini Hydrogen; alur kerja tujuh tahap; aturan kolaborasi; keamanan proyek; format AGENT REPORT; status PASS/NEEDS REVISION/FAILED.
+- Memperbarui daftar metode pengembangan, aturan keamanan proyek, dokumentasi proyek, dan penomoran bagian.
+- Seluruh aturan teknis, informasi perangkat, serta catatan progress sebelumnya dipertahankan.
+- Protokol ini belum diaudit Claude atau ditinjau Gemini; dokumen ini tidak berarti ketiga agen sudah terhubung atau terkonfigurasi.
+
+Status: pembaruan dokumentasi selesai; kesiapan proyek tetap mengikuti status pada Bagian 10 dan belum ada perubahan tahap build/pengujian.
