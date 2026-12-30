@@ -434,6 +434,8 @@ Langkah berikutnya: kumpulkan data ADB (read-only) dan boot.img stock 240924V196
 
 ### 30 Desember 2026 - Verifikasi kernel prebuilt dan perbaikan konfigurasi di branch dev
 
+Oleh: DeepSeek OpenCode
+
 Metode: membandingkan prebuilt/kernel dengan boot.img stok, membaca scatter dan metadata super_empty.img, lalu memperbaiki konfigurasi statis. BELUM ada build dan pengujian pada perangkat.
 
 - prebuilt/kernel di branch dev identik dengan kernel boot.img stok: SHA256 0afefef3cb92ce83045e2ba5064de2ad6c23854a5804d6286f1ca2715eceec6e, Linux 4.19.191-gd60be27feac7-dirty. prebuilt/dtb.img juga identik dengan stok.
@@ -444,6 +446,19 @@ Metode: membandingkan prebuilt/kernel dengan boot.img stok, membaca scatter dan 
 Belum selesai:
 
 - Dekripsi FBE: flag TWRP crypto, blob Trustonic/keymaster/gatekeeper, dan flag enkripsi di fstab.
-- Firmware touchscreen dan verifikasi panel.
+- Verifikasi touchscreen dan panel (firmware touchscreen sudah ditambahkan pada catatan berikutnya).
 - mtk-plpath-utils.rc dan snapuserd.rc belum di-import; binary mtk_plpath_utils belum tersedia.
 - Build recovery dan pengujian fisik.
+
+### 30 Desember 2026 - Dukungan touchscreen dari tree Goku048
+
+Oleh: DeepSeek OpenCode
+
+Metode: menyalin file touchscreen dari repo Goku048/twrp_tecno_pova-neo-2 (commit 5c2dee4) ke branch dev. BELUM ada build dan pengujian pada perangkat.
+
+- recovery/root/vendor/firmware/novatek_ts_fw.bin (139264 byte, SHA256 3f54c46c5d0116082bfcc9f9f040fc745eedd7efe5fd5502887d7b46c619ac93)
+- recovery/root/vendor/firmware/novatek_ts_mp.bin (139264 byte, SHA256 724620210d3ea8c20b63404fc3b125fad2abe03ff14571ac9103aa6319bf00fd)
+- recovery/root/system/etc/ueventd.rc dan recovery/root/vendor/etc/ueventd.rc, termasuk firmware_directories untuk /vendor/firmware dan izin /dev/input serta /dev/touch.
+- BoardConfig.mk sudah memakai TW_INPUT_BLACKLIST := "hbtp_vm" untuk mengecualikan input virtual.
+
+Status: file touch sudah ada di tree; fungsi touchscreen belum diverifikasi di perangkat.
