@@ -431,3 +431,13 @@ Masalah yang harus diperbaiki:
 Belum terverifikasi: ukuran partisi boot, dtb offset, daftar partisi by-name, filesystem system/vendor, tipe storage (eMMC/UFS), resolusi layar.
 
 Langkah berikutnya: kumpulkan data ADB (read-only) dan boot.img stock 240924V1965.
+
+### 30 Desember 2026 — Perbaikan awal di branch dev
+
+Status: konfigurasi diubah, BELUM di-build dan BELUM diuji.
+
+- Produk omni_ diganti twrp_ untuk manifest twrp-12.1 (masalah 7).
+- device.mk: PRODUCT_USE_DYNAMIC_PARTITIONS dan fastbootd ditambahkan (masalah 5).
+- recovery.fstab: SD card menjadi /external_sd, USB OTG menjadi /usb_otg (masalah 3, sebagian).
+
+Masalah 1, 2, 4, dan 6 belum dikerjakan. Fingerprint di twrp_TECNO-LG6n.mk masih 240530V1262.
