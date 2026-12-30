@@ -19,6 +19,7 @@
 /misc                     emmc      /dev/block/by-name/misc              flags=display=misc
 /para                     emmc      /dev/block/by-name/para              flags=display=para
 /boot                     emmc      /dev/block/by-name/boot              flags=display=boot;slotselect
+/vendor_boot              emmc      /dev/block/by-name/vendor_boot       flags=display=vendor_boot;slotselect
 /vbmeta_vendor            emmc      /dev/block/by-name/vbmeta_vendor     flags=display=vbmeta_vendor;slotselect
 /vbmeta_system            emmc      /dev/block/by-name/vbmeta_system     flags=display=vbmeta_system;slotselect
 /logo                     emmc      /dev/block/by-name/logo              flags=display=logo;slotselect

@@ -351,11 +351,11 @@ Pengumpulan Informasi ADB: SELESAI
 
 Audit Kompatibilitas Device Tree: BERJALAN (audit statis selesai 30 Desember 2026, lihat bagian 11)
 
-Verifikasi Kernel Source: BELUM SELESAI
+Verifikasi Kernel Source: BELUM SELESAI (prebuilt kernel sudah diverifikasi cocok dengan boot.img stok)
 
 Verifikasi Vendor Blobs: BELUM SELESAI
 
-Verifikasi Layout Partisi: BELUM SELESAI
+Verifikasi Layout Partisi: SELESAI (nama partisi, ukuran, dan grup dynamic partitions diverifikasi dari scatter dan super_empty.img)
 
 Persiapan Lingkungan Build TWRP: BELUM SELESAI
 
@@ -431,3 +431,19 @@ Masalah yang harus diperbaiki:
 Belum terverifikasi: ukuran partisi boot, dtb offset, daftar partisi by-name, filesystem system/vendor, tipe storage (eMMC/UFS), resolusi layar.
 
 Langkah berikutnya: kumpulkan data ADB (read-only) dan boot.img stock 240924V1965.
+
+### 30 Desember 2026 - Verifikasi kernel prebuilt dan perbaikan konfigurasi di branch dev
+
+Metode: membandingkan prebuilt/kernel dengan boot.img stok, membaca scatter dan metadata super_empty.img, lalu memperbaiki konfigurasi statis. BELUM ada build dan pengujian pada perangkat.
+
+- prebuilt/kernel di branch dev identik dengan kernel boot.img stok: SHA256 0afefef3cb92ce83045e2ba5064de2ad6c23854a5804d6286f1ca2715eceec6e, Linux 4.19.191-gd60be27feac7-dirty. prebuilt/dtb.img juga identik dengan stok.
+- BoardConfig.mk: BOARD_SUPER_PARTITION_SIZE menjadi 8825454592 dan grup diganti menjadi main dengan BOARD_MAIN_SIZE 8823357440 sesuai metadata stok. Tipe filesystem system/vendor/product/system_ext diset erofs dan userdata f2fs. TARGET_CPU_VARIANT_RUNTIME arm64 menjadi cortex-a75. Ditambahkan TARGET_OTA_ASSERT_DEVICE, TW_INCLUDE_FASTBOOTD, dan TW_HAS_NO_RECOVERY_PARTITION.
+- device.mk: PRODUCT_SHIPPING_API_LEVEL dan PRODUCT_TARGET_VNDK_VERSION diset 31; FILESYSTEM_TYPE_system menjadi erofs.
+- recovery.fstab: ditambahkan partisi /vendor_boot dengan slotselect.
+
+Belum selesai:
+
+- Dekripsi FBE: flag TWRP crypto, blob Trustonic/keymaster/gatekeeper, dan flag enkripsi di fstab.
+- Firmware touchscreen dan verifikasi panel.
+- mtk-plpath-utils.rc dan snapuserd.rc belum di-import; binary mtk_plpath_utils belum tersedia.
+- Build recovery dan pengujian fisik.
