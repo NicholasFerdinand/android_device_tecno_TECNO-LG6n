@@ -349,7 +349,7 @@ Identifikasi Firmware Baseline: SELESAI
 
 Pengumpulan Informasi ADB: SELESAI
 
-Audit Kompatibilitas Device Tree: BELUM SELESAI
+Audit Kompatibilitas Device Tree: BERJALAN (audit statis selesai 30 Desember 2026, lihat bagian 11)
 
 Verifikasi Kernel Source: BELUM SELESAI
 
@@ -402,3 +402,32 @@ Kompatibilitas perangkat dan keamanan data jauh lebih penting daripada menghasil
 Jangan pernah mengorbankan keselamatan perangkat hanya demi membuat proses build berhasil.
 
 Jika terdapat informasi yang belum jelas, berhenti, lakukan investigasi, dan laporkan kepada pengguna sebelum melanjutkan.
+
+---
+
+## 11. CATATAN PROGRESS
+
+### 30 Desember 2026 — Audit statis device tree
+
+Metode: membaca file repo dan memeriksa prebuilt/kernel serta prebuilt/dtb.img. Tidak ada build dan tidak ada pengujian pada perangkat.
+
+Temuan dari prebuilt (bukan dari perangkat fisik):
+
+- Kernel prebuilt: 4.19.191-g6029d8e410c2-dirty, dikompilasi 30 Mei 2024. Perangkat baseline: gd60be27feac7-dirty, 24 September 2024. TIDAK COCOK.
+- Tree dibuat dari firmware 240530V1262, bukan baseline 240924V1965.
+- Platform: mt6768. TEE: Trustonic (versi 500).
+- Panel di konfigurasi kernel: nt36528 (HX/MDT) dan td4160 (BOE). Panel unit ini BELUM TERVERIFIKASI.
+
+Masalah yang harus diperbaiki:
+
+1. Ganti kernel dan dtb dengan hasil ekstrak boot.img firmware 240924V1965.
+2. Firmware touchscreen (NT36xxx noflash / OmniVision zeroflash) belum ada di ramdisk.
+3. recovery.fstab: mount point "auto" ganda untuk SD card/USB OTG; flag slotselect dan enkripsi perlu diverifikasi.
+4. mtk-plpath-utils.rc dan snapuserd.rc tidak di-import; binary mtk_plpath_utils tidak ada di PRODUCT_PACKAGES.
+5. Dukungan dynamic partitions/fastbootd belum ada di device.mk.
+6. Dekripsi data belum dikonfigurasi (flag TWRP crypto dan blob Trustonic tidak ada).
+7. Produk masih omni_; untuk manifest twrp-12.1 harus twrp_.
+
+Belum terverifikasi: ukuran partisi boot, dtb offset, daftar partisi by-name, filesystem system/vendor, tipe storage (eMMC/UFS), resolusi layar.
+
+Langkah berikutnya: kumpulkan data ADB (read-only) dan boot.img stock 240924V1965.
