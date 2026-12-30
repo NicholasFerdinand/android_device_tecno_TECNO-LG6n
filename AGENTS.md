@@ -355,7 +355,7 @@ Verifikasi Kernel Source: BELUM SELESAI (prebuilt kernel sudah diverifikasi coco
 
 Verifikasi Vendor Blobs: BELUM SELESAI
 
-Verifikasi Layout Partisi: SELESAI (nama partisi, ukuran, dan grup dynamic partitions diverifikasi dari scatter dan super_empty.img)
+Verifikasi Layout Partisi: SEBAGIAN (nama partisi cocok dengan ADB; ukuran super/grup berasal dari laporan scatter dan super_empty.img, belum diverifikasi ulang)
 
 Persiapan Lingkungan Build TWRP: BELUM SELESAI
 
@@ -432,6 +432,19 @@ Belum terverifikasi: ukuran partisi boot, dtb offset, daftar partisi by-name, fi
 
 Langkah berikutnya: kumpulkan data ADB (read-only) dan boot.img stock 240924V1965.
 
+### 30 Desember 2026 — Perbaikan awal di branch dev
+
+- Produk omni_ diganti twrp_ (masalah 7).
+- device.mk: PRODUCT_USE_DYNAMIC_PARTITIONS dan fastbootd (masalah 5).
+- recovery.fstab: /external_sd dan /usb_otg (masalah 3, sebagian).
+
+### 30 Desember 2026 — Verifikasi boot.img dan data ADB
+
+- boot.img pengguna: kernel cocok dengan perangkat, header v2, 33554432 byte, board CY-LG6N-H6924, dtb offset 0x0bc08000.
+- Ramdisk boot.img melaporkan incremental 240924V1284, BUKAN 240924V1965. BELUM TERVERIFIKASI.
+- ADB: eMMC, layar 720x1640, FBE, ada vendor_boot_a/b.
+- BoardConfig.mk, fingerprint, dan recovery.fstab disesuaikan.
+
 ### 30 Desember 2026 - Verifikasi kernel prebuilt dan perbaikan konfigurasi di branch dev
 
 Oleh: DeepSeek OpenCode
@@ -462,3 +475,14 @@ Metode: menyalin file touchscreen dari repo Goku048/twrp_tecno_pova-neo-2 (commi
 - BoardConfig.mk sudah memakai TW_INPUT_BLACKLIST := "hbtp_vm" untuk mengecualikan input virtual.
 
 Status: file touch sudah ada di tree; fungsi touchscreen belum diverifikasi di perangkat.
+
+### 30 Desember 2026 — Review commit DeepSeek
+
+Metode: review diff statis. Tidak ada build.
+
+- Hash kernel cocok dengan boot.img.
+- Firmware touch berasal dari tree pihak ketiga; belum dicocokkan dengan file di perangkat.
+- hdl_firmware.img (kemungkinan untuk panel TD4160) belum ada.
+- Catatan progres sempat terpisah antara branch default dan dev; digabung di dev. Mulai sekarang catat di dev.
+
+Langkah berikutnya: cocokkan SHA256 firmware touch dengan perangkat, lalu build pertama (tanpa flash).
