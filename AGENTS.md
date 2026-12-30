@@ -355,7 +355,7 @@ Verifikasi Kernel Source: BELUM SELESAI
 
 Verifikasi Vendor Blobs: BELUM SELESAI
 
-Verifikasi Layout Partisi: BELUM SELESAI
+Verifikasi Layout Partisi: SEBAGIAN (nama partisi by-name diverifikasi 30 Desember 2026, ukuran belum)
 
 Persiapan Lingkungan Build TWRP: BELUM SELESAI
 
@@ -441,3 +441,33 @@ Status: konfigurasi diubah, BELUM di-build dan BELUM diuji.
 - recovery.fstab: SD card menjadi /external_sd, USB OTG menjadi /usb_otg (masalah 3, sebagian).
 
 Masalah 1, 2, 4, dan 6 belum dikerjakan. Fingerprint di twrp_TECNO-LG6n.mk masih 240530V1262.
+
+### 30 Desember 2026 — Verifikasi boot.img dan data ADB
+
+Sumber: boot.img yang diberikan pengguna, output ADB dari pengguna.
+
+Hasil dari boot.img:
+
+- Kernel: 4.19.191-gd60be27feac7-dirty, 24 September 2024. COCOK dengan perangkat.
+- Ramdisk melaporkan incremental 240924V1284, BUKAN 240924V1965. Asal perbedaan BELUM TERVERIFIKASI.
+- Header v2, ukuran 33554432 byte, security patch 2024-09-05, board CY-LG6N-H6924.
+- dtb identik dengan prebuilt/dtb.img yang sudah ada. dtb offset 0x0bc08000.
+
+Hasil dari ADB:
+
+- Storage eMMC (mmcblk0). Layar 720x1640. Enkripsi file-based (FBE).
+- Partisi vendor_boot_a/b ada; isinya belum diperiksa.
+- Firmware touch di /vendor/firmware: novatek_ts_fw.bin, hdl_firmware.img (panel yang dipakai belum dipastikan).
+
+Perubahan di branch dev (BELUM di-build):
+
+- BoardConfig.mk: --dtb_offset dan --board ditambahkan.
+- Fingerprint diganti ke baseline 240924V1965.
+- recovery.fstab: nama partisi dan slotselect disesuaikan dengan by-name.
+
+Belum selesai:
+
+- prebuilt/kernel di repo masih kernel lama; pengguna perlu mengunggah kernel baru ke dev.
+  SHA256: 0afefef3cb92ce83045e2ba5064de2ad6c23854a5804d6286f1ca2715eceec6e
+- Firmware touchscreen belum dimasukkan (masalah 2).
+- Lokasi file .rc (masalah 4) dan dekripsi (masalah 6).
